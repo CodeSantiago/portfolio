@@ -16,19 +16,12 @@ const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const navItems = [
-  { href: localizePath('/about', lang), base: '/about', label: t.nav.about },
-  { href: localizePath('/projects', lang), base: '/projects', label: t.nav.projects },
-  { href: localizePath('/posts', lang), base: '/posts', label: t.nav.posts },
-  { href: localizePath('/library', lang), base: '/library', label: t.nav.library },
-  { href: localizePath('/contact', lang), base: '/contact', label: t.nav.contact },
+  { href: localizePath('/#services', lang), label: t.nav.services },
+  { href: localizePath('/#work', lang), label: t.nav.work },
+  { href: localizePath('/#industries', lang), label: t.nav.industries },
+  { href: localizePath('/#pricing', lang), label: t.nav.pricing },
+  { href: localizePath('/#contact-cta', lang), label: t.nav.contact },
 ];
-
-const strippedPath = Astro.url.pathname.replace(/^\/es(?=\/|$)/, '').replace(/\/$/, '') || '/';
-const isActive = (base: string) =>
-  base === '/about' && strippedPath === '/'
-    ? true
-    : strippedPath.startsWith(base);
-const isCurrentPage = (base: string) => strippedPath === base;
 
 const enPath = switchLangPath(Astro.url.pathname, 'en');
 const esPath = switchLangPath(Astro.url.pathname, 'es');
@@ -37,34 +30,26 @@ const esPath = switchLangPath(Astro.url.pathname, 'es');
 <header class="site-header-wrap">
   <div class="site-header">
     <a href={localizePath('/', lang)} class="brand" aria-label={`${SITE.name} — ${t.nav.home}`}>
-      <span class="brand-text">
-        {SITE.name.split(' ')[0]} <span class="brand-separator" aria-hidden="true">•</span>{' '}
-        {t.brandDescriptor}
-      </span>
+      <span class="brand-name">{SITE.name}</span>
     </a>
 
-    <nav aria-label="Main navigation" class="site-nav">
-      <ul>
-        {
-          navItems.map((item) => {
-            const active = item.base ? isActive(item.base) : false;
-            return (
+    <div class="header-right">
+      <nav aria-label="Main navigation" class="site-nav">
+        <ul>
+          {
+            navItems.map((item) => (
               <li>
-                <a
-                  href={item.href}
-                  class:list={['nav-link', { 'is-active': active }]}
-                  aria-current={item.base && isCurrentPage(item.base) ? 'page' : undefined}
-                >
+                <a href={item.href} class="nav-link">
                   {item.label}
                 </a>
               </li>
-            );
-          })
-        }
-      </ul>
-    </nav>
+            ))
+          }
+        </ul>
+      </nav>
 
-    <div class="header-right">
+      <span class="header-divider" aria-hidden="true"></span>
+
       <div class="lang-switch" role="group" aria-label="Language selector">
         <a
           href={enPath}
@@ -74,6 +59,7 @@ const esPath = switchLangPath(Astro.url.pathname, 'es');
         >
           EN
         </a>
+        <span class="lang-sep" aria-hidden="true">/</span>
         <a
           href={esPath}
           class:list={['lang-option', { 'is-active': lang === 'es' }]}
@@ -86,83 +72,119 @@ const esPath = switchLangPath(Astro.url.pathname, 'es');
 
       <button
         type="button"
-        class="theme-toggle"
-        id="theme-toggle"
-        aria-label={t.themeToggle}
-        title={t.themeToggle}
-        aria-pressed="false"
+        class="mobile-menu-toggle"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label={t.menuOpen}
+        data-open-label={t.menuOpen}
+        data-close-label={t.menuClose}
       >
-        <svg
-          class="theme-icon theme-icon-moon"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-        <svg
-          class="theme-icon theme-icon-sun"
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.42 1.42M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
+        <span class="menu-label-open">{t.menuButton}</span>
+        <span class="menu-label-close">{t.menuCloseButton}</span>
       </button>
     </div>
+  </div>
+
+  <div id="mobile-nav-drawer" class="mobile-nav-drawer" hidden>
+    <nav aria-label="Mobile navigation" class="mobile-nav">
+      <ul>
+        {
+          navItems.map((item) => (
+            <li>
+              <a href={item.href} class="mobile-nav-link">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
 </header>
 
 <script>
-  const getPreferredTheme = () => {
-    try {
-      const stored = localStorage.getItem('theme');
-      if (stored === 'light' || stored === 'dark') return stored;
-    } catch {}
-
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const win = window as Window & {
+    __slHeaderController?: AbortController;
+    __slHeaderLifecycleBound?: boolean;
   };
 
-  const applyTheme = () => {
-    document.documentElement.dataset.theme = getPreferredTheme();
+  const setMobileMenuOpen = (open: boolean) => {
+    const btn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    if (!(btn instanceof HTMLButtonElement) || !(drawer instanceof HTMLElement)) return;
+
+    btn.setAttribute('aria-expanded', String(open));
+    btn.classList.toggle('is-open', open);
+    const label = open ? btn.dataset.closeLabel : btn.dataset.openLabel;
+    if (label) btn.setAttribute('aria-label', label);
+    drawer.hidden = !open;
+    document.body.style.overflow = open ? 'hidden' : '';
   };
 
-  const setupThemeToggle = () => {
-    applyTheme();
-    const root = document.documentElement;
-    const toggle = document.getElementById('theme-toggle');
-    if (!(toggle instanceof HTMLButtonElement) || toggle.dataset.themeBound === 'true') return;
-
-    toggle.dataset.themeBound = 'true';
-    const sync = () => toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
-    sync();
-
-    toggle.addEventListener('click', () => {
-      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-
-      try {
-        localStorage.setItem('theme', next);
-      } catch {}
-
-      sync();
-    });
+  const cleanupMobileMenu = () => {
+    setMobileMenuOpen(false);
+    win.__slHeaderController?.abort();
+    win.__slHeaderController = undefined;
   };
 
-  document.addEventListener('astro:after-swap', applyTheme);
-  setupThemeToggle();
-  document.addEventListener('astro:page-load', setupThemeToggle);
+  const setupMobileMenu = () => {
+    cleanupMobileMenu();
+
+    const btn = document.getElementById('mobile-menu-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    if (!(btn instanceof HTMLButtonElement) || !(drawer instanceof HTMLElement)) return;
+
+    const controller = new AbortController();
+    win.__slHeaderController = controller;
+    const { signal } = controller;
+
+    btn.addEventListener(
+      'click',
+      () => {
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        setMobileMenuOpen(!isExpanded);
+      },
+      { signal }
+    );
+
+    drawer.addEventListener(
+      'click',
+      (event) => {
+        const target = event.target;
+        if (target instanceof Element && target.closest('a')) {
+          setMobileMenuOpen(false);
+        }
+      },
+      { signal }
+    );
+
+    document.addEventListener(
+      'keydown',
+      (event) => {
+        if (event.key === 'Escape') {
+          setMobileMenuOpen(false);
+        }
+      },
+      { signal }
+    );
+
+    window.addEventListener(
+      'resize',
+      () => {
+        if (window.innerWidth >= 780) {
+          setMobileMenuOpen(false);
+        }
+      },
+      { passive: true, signal }
+    );
+  };
+
+  if (!win.__slHeaderLifecycleBound) {
+    win.__slHeaderLifecycleBound = true;
+    document.addEventListener('astro:after-swap', cleanupMobileMenu);
+    document.addEventListener('astro:page-load', setupMobileMenu);
+  }
+
+  setupMobileMenu();
 </script>

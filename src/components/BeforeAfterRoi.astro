@@ -1,0 +1,417 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+
+const copy = isEs
+  ? {
+      eyebrow: 'Estimación Rápida',
+      headingLead: 'Qué cuestan las',
+      headingAccent: 'respuestas lentas',
+      body: 'La mayoría de los negocios de servicios no pierden clientes frente a la competencia — los pierden por mensajes sin responder fuera de hora y seguimientos lentos. Un asistente automatizado suele pagarse solo en cuanto recupera 2–3 consultas perdidas o libera más de 10 horas mensuales de mensajería repetitiva.',
+      inquiriesLabel: 'Consultas semanales recibidas',
+      inquiriesUnit: '/ sem',
+      valueLabel: 'Valor promedio por cliente (USD)',
+      timeLabel: 'Tiempo administrativo liberado',
+      timeUnit: 'hs / mes',
+      upsideLabel: 'Recupero mensual conservador',
+      bookingSingular: 'turno extra',
+      bookingPlural: 'turnos extra',
+      monthUnit: '/ mes',
+      footnote:
+        'Calculado sobre 6 min ahorrados por consulta y recuperando un conservador 25% de un 15% de consultas demoradas o perdidas.',
+    }
+  : {
+      eyebrow: 'Quick Estimate',
+      headingLead: 'What slow replies',
+      headingAccent: 'actually cost',
+      body: "Most service businesses don't lose clients to competitors — they lose them to unanswered evening messages and slow follow-ups. An automated assistant typically pays for itself once it recovers 2–3 missed inquiries or frees 10+ hours of repetitive messaging each month.",
+      inquiriesLabel: 'Weekly inquiries received',
+      inquiriesUnit: '/ wk',
+      valueLabel: 'Average client value (USD)',
+      timeLabel: 'Admin time freed',
+      timeUnit: 'hrs / mo',
+      upsideLabel: 'Conservative monthly upside',
+      bookingSingular: 'extra booking',
+      bookingPlural: 'extra bookings',
+      monthUnit: '/ mo',
+      footnote:
+        'Based on 6 min saved per inquiry and recovering a modest 25% of 15% delayed/missed leads.',
+    };
+
+const defaultInquiries = 25;
+const defaultValue = 450;
+const defaultHours = Math.round((defaultInquiries * 4.33 * 6) / 60);
+const defaultExtraBookings = Math.max(1, Math.round(defaultInquiries * 0.15 * 4.33 * 0.25));
+const defaultMonthlyValue = defaultExtraBookings * defaultValue;
+const defaultBookingLabel =
+  defaultExtraBookings === 1 ? copy.bookingSingular : copy.bookingPlural;
+const defaultUpsideText = `~${defaultExtraBookings} ${defaultBookingLabel} · $${defaultMonthlyValue.toLocaleString('en-US')} ${copy.monthUnit}`;
+---
+
+<section id="estimator" class="section estimator-section" aria-labelledby="estimator-heading">
+  <span id="roi" class="anchor-alias" aria-hidden="true"></span>
+
+  <div class="estimator-grid">
+    <div class="estimator-copy">
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h2 id="estimator-heading" class="heading-display estimator-heading">
+        {copy.headingLead} <em class="heading-serif">{copy.headingAccent}</em>
+      </h2>
+      <p class="estimator-body">{copy.body}</p>
+    </div>
+
+    <div
+      class="estimator-panel"
+      data-estimator-root
+      data-inquiries-unit={copy.inquiriesUnit}
+      data-time-unit={copy.timeUnit}
+      data-booking-singular={copy.bookingSingular}
+      data-booking-plural={copy.bookingPlural}
+      data-month-unit={copy.monthUnit}
+    >
+      <div class="estimator-sliders">
+        <div class="slider-group">
+          <div class="slider-head">
+            <label for={`est-inquiries-${lang}`} class="slider-label">
+              {copy.inquiriesLabel}
+            </label>
+            <output for={`est-inquiries-${lang}`} class="slider-value" data-est-inquiries-out>
+              {`${defaultInquiries} ${copy.inquiriesUnit}`}
+            </output>
+          </div>
+          <input
+            id={`est-inquiries-${lang}`}
+            type="range"
+            min="5"
+            max="80"
+            step="5"
+            value={defaultInquiries}
+            class="estimator-range"
+            data-est-inquiries-input
+          />
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-head">
+            <label for={`est-value-${lang}`} class="slider-label">
+              {copy.valueLabel}
+            </label>
+            <output for={`est-value-${lang}`} class="slider-value" data-est-value-out>
+              {`$${defaultValue.toLocaleString('en-US')}`}
+            </output>
+          </div>
+          <input
+            id={`est-value-${lang}`}
+            type="range"
+            min="100"
+            max="3000"
+            step="50"
+            value={defaultValue}
+            class="estimator-range"
+            data-est-value-input
+          />
+        </div>
+      </div>
+
+      <div class="estimator-outputs">
+        <div class="output-item">
+          <span class="output-label">{copy.timeLabel}</span>
+          <output class="output-figure" data-est-hours-out>
+            {`~${defaultHours} ${copy.timeUnit}`}
+          </output>
+        </div>
+
+        <div class="output-item">
+          <span class="output-label">{copy.upsideLabel}</span>
+          <output class="output-figure output-figure-accent" data-est-upside-out>
+            {defaultUpsideText}
+          </output>
+        </div>
+      </div>
+
+      <p class="estimator-footnote">{copy.footnote}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setupCostEstimator() {
+    document.querySelectorAll<HTMLElement>('[data-estimator-root]').forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const inquiriesInput = root.querySelector<HTMLInputElement>('[data-est-inquiries-input]');
+      const valueInput = root.querySelector<HTMLInputElement>('[data-est-value-input]');
+      const inquiriesOut = root.querySelector<HTMLElement>('[data-est-inquiries-out]');
+      const valueOut = root.querySelector<HTMLElement>('[data-est-value-out]');
+      const hoursOut = root.querySelector<HTMLElement>('[data-est-hours-out]');
+      const upsideOut = root.querySelector<HTMLElement>('[data-est-upside-out]');
+
+      if (
+        !inquiriesInput ||
+        !valueInput ||
+        !inquiriesOut ||
+        !valueOut ||
+        !hoursOut ||
+        !upsideOut
+      ) {
+        return;
+      }
+
+      const inquiriesUnit = root.dataset.inquiriesUnit || '/ wk';
+      const timeUnit = root.dataset.timeUnit || 'hrs / mo';
+      const bookingSingular = root.dataset.bookingSingular || 'extra booking';
+      const bookingPlural = root.dataset.bookingPlural || 'extra bookings';
+      const monthUnit = root.dataset.monthUnit || '/ mo';
+
+      const syncRangeFill = (input: HTMLInputElement) => {
+        const min = Number(input.min) || 0;
+        const max = Number(input.max) || 100;
+        const val = Number(input.value) || min;
+        const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+        input.style.setProperty('--range-pct', `${pct}%`);
+      };
+
+      const render = () => {
+        const inquiries = Number(inquiriesInput.value) || 25;
+        const value = Number(valueInput.value) || 450;
+
+        const hours = Math.round((inquiries * 4.33 * 6) / 60);
+        const extraBookings = Math.max(1, Math.round(inquiries * 0.15 * 4.33 * 0.25));
+        const monthlyUpside = extraBookings * value;
+        const bookingWord = extraBookings === 1 ? bookingSingular : bookingPlural;
+
+        inquiriesOut.textContent = `${inquiries} ${inquiriesUnit}`;
+        valueOut.textContent = `$${value.toLocaleString('en-US')}`;
+        hoursOut.textContent = `~${hours} ${timeUnit}`;
+        upsideOut.textContent = `~${extraBookings} ${bookingWord} · $${monthlyUpside.toLocaleString('en-US')} ${monthUnit}`;
+
+        syncRangeFill(inquiriesInput);
+        syncRangeFill(valueInput);
+      };
+
+      inquiriesInput.addEventListener('input', render);
+      valueInput.addEventListener('input', render);
+      render();
+    });
+  }
+
+  setupCostEstimator();
+  document.addEventListener('astro:page-load', setupCostEstimator);
+</script>
+
+<style>
+  .estimator-section {
+    position: relative;
+    scroll-margin-top: 84px;
+  }
+
+  .anchor-alias {
+    position: relative;
+    top: -84px;
+    display: block;
+    height: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .estimator-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .estimator-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .estimator-heading {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-weight: 400;
+    color: var(--text, #f4f3ef);
+  }
+
+  .estimator-heading .heading-serif {
+    font-family: var(--font-serif, 'Instrument Serif', serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent, #c9b99b);
+  }
+
+  .estimator-body {
+    margin: 0;
+    max-width: 48ch;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--text-2, #94938f);
+  }
+
+  .estimator-panel {
+    background: var(--surface, #111111);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--radius, 2px);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+
+  .estimator-sliders {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .slider-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .slider-label {
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-2, #94938f);
+  }
+
+  .slider-value {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text, #f4f3ef);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .estimator-range {
+    --range-pct: 25%;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    border-radius: var(--radius, 2px);
+    background: linear-gradient(
+      to right,
+      var(--accent, #c9b99b) 0%,
+      var(--accent, #c9b99b) var(--range-pct),
+      var(--border-strong, rgba(255, 255, 255, 0.22)) var(--range-pct),
+      var(--border-strong, rgba(255, 255, 255, 0.22)) 100%
+    );
+    outline: none;
+    cursor: pointer;
+  }
+
+  .estimator-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent, #c9b99b);
+    border: 2px solid var(--bg, #0a0a0a);
+    cursor: pointer;
+    transition: transform 150ms ease;
+  }
+
+  .estimator-range::-webkit-slider-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  .estimator-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent, #c9b99b);
+    border: 2px solid var(--bg, #0a0a0a);
+    cursor: pointer;
+    transition: transform 150ms ease;
+  }
+
+  .estimator-range::-moz-range-thumb:hover {
+    transform: scale(1.12);
+  }
+
+  .estimator-range:focus-visible {
+    outline: 1px solid var(--accent, #c9b99b);
+    outline-offset: 6px;
+  }
+
+  .estimator-outputs {
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    padding-top: 1.4rem;
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 1.25rem;
+  }
+
+  .output-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .output-label {
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-3, #5e5d5a);
+  }
+
+  .output-figure {
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--text, #f4f3ef);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .output-figure-accent {
+    color: var(--accent, #c9b99b);
+  }
+
+  .estimator-footnote {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--text-3, #5e5d5a);
+  }
+
+  @media (max-width: 859px) {
+    .estimator-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .estimator-panel {
+      padding: 1.5rem;
+    }
+
+    .estimator-outputs {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

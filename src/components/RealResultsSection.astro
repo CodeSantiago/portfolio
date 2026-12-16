@@ -1,0 +1,243 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+
+const copy = isEs
+  ? {
+      eyebrow: 'Rubros',
+      sub: 'Flujos prácticos adaptados a cómo cada rubro califica pedidos, responde tarifas y agenda clientes.',
+    }
+  : {
+      eyebrow: 'Industries',
+      sub: 'Practical workflows tailored to how each trade qualifies requests, handles quotes, and books clients.',
+    };
+
+const industries = isEs
+  ? [
+      {
+        index: '01',
+        title: 'Catering y Eventos',
+        summary:
+          'Registra fecha del evento, cantidad de invitados, salón y restricciones alimentarias durante el fin de semana para que cotices a tiempo.',
+      },
+      {
+        index: '02',
+        title: 'Servicios del Hogar y HVAC',
+        summary:
+          'Verifica zona o código postal, distingue urgencias reales de visitas de rutina y organiza los llamados de despacho a primera hora.',
+      },
+      {
+        index: '03',
+        title: 'Clínicas Dentales y Médicas',
+        summary:
+          'Responde horarios, coberturas y consultas frecuentes de tratamientos mientras ordena pedidos de turnos y reprogramaciones.',
+      },
+      {
+        index: '04',
+        title: 'Estética y Depilación',
+        summary:
+          'Atiende consultas sobre tratamientos, paquetes y reservas por WhatsApp sin interrumpir las sesiones en gabinete.',
+      },
+      {
+        index: '05',
+        title: 'Inmobiliarias',
+        summary:
+          'Filtra compradores e inquilinos por presupuesto, barrio y plazo antes de derivar las oportunidades listas a tus asesores.',
+      },
+      {
+        index: '06',
+        title: 'Kinesiología y Rehabilitación',
+        summary:
+          'Automatiza la agenda de sesiones recurrentes, cancelaciones y recordatorios de asistencia por WhatsApp.',
+      },
+      {
+        index: '07',
+        title: 'Veterinarias',
+        summary:
+          'Responde dudas sobre vacunas y políticas de atención, señala casos urgentes y ordena las consultas de control para recepción.',
+      },
+      {
+        index: '08',
+        title: 'Agencias (Marca Blanca)',
+        summary:
+          'Desarrollo confidencial de punta a punta de asistentes de IA y automatizaciones a medida para los clientes de tu agencia.',
+      },
+    ]
+  : [
+      {
+        index: '01',
+        title: 'Catering & Events',
+        summary:
+          'Captures event date, guest count, venue, and dietary notes on weekends so quotes land ready in your inbox.',
+      },
+      {
+        index: '02',
+        title: 'Home Services & HVAC',
+        summary:
+          'Verifies service area/ZIP, separates urgent repairs from routine visits, and queues morning dispatch callbacks.',
+      },
+      {
+        index: '03',
+        title: 'Dental & Medical Clinics',
+        summary:
+          'Answers hours, insurance, and treatment FAQs while routing clean appointment and rescheduling requests.',
+      },
+      {
+        index: '04',
+        title: 'Aesthetics & Wellness',
+        summary:
+          'Handles treatment questions, package options, and WhatsApp booking without interrupting in-room sessions.',
+      },
+      {
+        index: '05',
+        title: 'Real Estate',
+        summary:
+          'Qualifies buyers and renters by budget, neighborhood, and timeline before passing warm leads to agents.',
+      },
+      {
+        index: '06',
+        title: 'Physical Therapy & Rehab',
+        summary:
+          'Automates recurring session scheduling, cancellations, and appointment reminders over WhatsApp.',
+      },
+      {
+        index: '07',
+        title: 'Veterinary Clinics',
+        summary:
+          'Answers vaccine and clinic-policy FAQs, flags urgent cases, and organizes wellness visits for receptionists.',
+      },
+      {
+        index: '08',
+        title: 'Agencies (White-Label)',
+        summary:
+          "Confidential end-to-end engineering of custom AI assistants and automations for your agency's clients.",
+      },
+    ];
+---
+
+<section id="industries" class="section industries-section" aria-labelledby="industries-heading">
+  <span id="results" class="anchor-alias" aria-hidden="true"></span>
+
+  <header class="industries-header">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h2 id="industries-heading" class="heading-display industries-heading">
+      {
+        isEs ? (
+          <>
+            Pensado para negocios con <em class="heading-serif">consultas diarias</em>
+          </>
+        ) : (
+          <>
+            Built for businesses with <em class="heading-serif">daily inquiries</em>
+          </>
+        )
+      }
+    </h2>
+    <p class="industries-sub">{copy.sub}</p>
+  </header>
+
+  <div class="industries-grid">
+    {
+      industries.map((item) => (
+        <article class="industry-item">
+          <span class="industry-index">{item.index}</span>
+          <h3 class="industry-title">{item.title}</h3>
+          <p class="industry-summary">{item.summary}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .industries-section {
+    scroll-margin-top: 84px;
+  }
+
+  .anchor-alias {
+    display: block;
+    position: relative;
+    top: -84px;
+    visibility: hidden;
+  }
+
+  .industries-header {
+    max-width: 680px;
+    margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  }
+
+  .industries-heading {
+    margin: 0;
+  }
+
+  .industries-heading :global(.heading-serif) {
+    font-family: var(--font-serif, 'Instrument Serif', serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent, #c9b99b);
+  }
+
+  .industries-sub {
+    margin: 1rem 0 0;
+    max-width: 56ch;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-2, #94938f);
+  }
+
+  .industries-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3.5rem;
+    row-gap: 0.25rem;
+  }
+
+  .industry-item {
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    padding: 1.5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .industry-index {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--accent, #c9b99b);
+  }
+
+  .industry-title {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    color: var(--text, #f4f3ef);
+  }
+
+  .industry-summary {
+    margin: 0;
+    max-width: 48ch;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--text-2, #94938f);
+  }
+
+  @media (max-width: 760px) {
+    .industries-grid {
+      grid-template-columns: 1fr;
+      column-gap: 0;
+    }
+  }
+</style>

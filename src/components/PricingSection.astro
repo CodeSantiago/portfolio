@@ -1,0 +1,497 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+const CONTACT_EMAIL = 'santiago@santiagolopez.dev';
+
+const copy = {
+  eyebrow: isEs ? 'Precios' : 'Pricing',
+  headingLead: isEs ? 'Alcance cerrado.' : 'Fixed scope.',
+  headingAccent: isEs ? 'Sin ataduras.' : 'No lock-in.',
+  sub: isEs
+    ? 'Implementaciones transparentes de pago único en USD. Conservás la propiedad total de tus flujos y datos.'
+    : 'Transparent one-time builds in USD. You keep full ownership of your workflows and data.',
+  recommended: isEs ? 'Recomendado' : 'Recommended',
+  editorialNote: isEs
+    ? 'Prototipo funcional con los datos reales de tu negocio en 5 días · Propiedad total del código y los datos.'
+    : 'Working prototype on your own business data in 5 days · Full code and data ownership.',
+  faqEyebrow: isEs ? 'Preguntas' : 'FAQ',
+  faqHeadingLead: isEs ? 'Preguntas' : 'Good',
+  faqHeadingAccent: isEs ? 'frecuentes' : 'questions',
+  faqLead: isEs ? '¿Dudas sobre tu caso particular?' : 'Questions about your setup?',
+};
+
+const tiers = [
+  {
+    id: 'starter',
+    featured: false,
+    tag: '01 · Starter',
+    name: isEs ? 'Asistente de Leads y FAQ' : 'AI Lead & FAQ Assistant',
+    price: '$750',
+    meta: isEs
+      ? 'pago único · entrega en 7 días · soporte opcional $150/mes'
+      : 'one-time · 7-day delivery · optional $150/mo care',
+    bullets: isEs
+      ? [
+          'Chat web o canal único de WhatsApp',
+          'Calificación de consultas enviada a tu email o equipo',
+          'Reglas estrictas para nunca inventar precios ni horarios',
+          '14 días de ajustes finos tras el lanzamiento',
+        ]
+      : [
+          'Web chat or single-channel WhatsApp intake',
+          'Lead qualification routed to your inbox or team',
+          'Strict guardrails so prices and policies are never guessed',
+          '14 days of post-launch tuning included',
+        ],
+    cta: isEs ? 'Elegir Starter' : 'Start with Starter',
+  },
+  {
+    id: 'growth',
+    featured: true,
+    tag: '02 · Growth',
+    name: isEs ? 'Agente Completo de Turnos y CRM' : 'Full Booking & CRM Agent',
+    price: '$1,500',
+    meta: isEs
+      ? 'pago único · entrega en 10–14 días · soporte opcional $300/mes'
+      : 'one-time · 10–14 day delivery · optional $300/mo care',
+    bullets: isEs
+      ? [
+          'Web + WhatsApp completo (texto y notas de voz)',
+          'Reservas, reprogramación y cancelación sincronizadas con tu agenda y CRM',
+          'Memoria de conversación para reservas de varios pasos',
+          'Alertas inmediatas de derivación humana con contexto',
+        ]
+      : [
+          'Web + WhatsApp (text & customer voice notes)',
+          'Direct booking, rescheduling & cancellation synced to your calendar and CRM',
+          'Persistent conversation context across multi-step bookings',
+          'Immediate human-handoff alerts with full summary',
+        ],
+    cta: isEs ? 'Elegir Growth' : 'Choose Growth',
+  },
+  {
+    id: 'custom',
+    featured: false,
+    tag: isEs ? '03 · A medida y Voz' : '03 · Custom & Voice',
+    name: isEs ? 'Sistemas IA a Medida y Voz' : 'Custom AI Systems & Voice',
+    price: isEs ? 'Desde $2,800' : 'From $2,800',
+    meta: isEs ? 'alcance definido en 48h' : 'scoped in 48h',
+    bullets: isEs
+      ? [
+          'Agentes telefónicos de voz para llamadas entrantes',
+          'Respuestas verificadas sobre manuales internos y documentos',
+          'Flujos a medida para múltiples sucursales y operación interna',
+          'Implementación marca blanca para agencias',
+        ]
+      : [
+          'Inbound phone voice agents & dispatch routing',
+          'Verified answers grounded in internal manuals and policies',
+          'Custom multi-location workflows & internal assistants',
+          'White-label execution for partner agencies',
+        ],
+    cta: isEs ? 'Solicitar alcance' : 'Request scope',
+  },
+];
+
+const faqs = [
+  {
+    q: isEs
+      ? '¿El asistente puede inventar precios o superponer turnos?'
+      : 'Can the assistant invent prices or double-book appointments?',
+    a: isEs
+      ? 'No. Los precios, las reglas del servicio y la disponibilidad nunca quedan librados al azar. Cada consulta se valida contra tus tarifas aprobadas y tu agenda real antes de confirmar.'
+      : 'No. Pricing, service rules, and slot availability are never left to guesswork. Every inquiry is checked against your approved rates and actual calendar availability before anything is confirmed.',
+  },
+  {
+    q: isEs
+      ? '¿Tenemos que cambiar nuestro calendario o sistema actual?'
+      : 'Do we have to switch our current calendar or CRM?',
+    a: isEs
+      ? 'Para nada. El asistente se integra directamente con la agenda, la casilla de correo y las herramientas de gestión que tu equipo ya utiliza todos los días.'
+      : 'Not at all. The assistant connects directly to the scheduling, inbox, and client-management tools your team already relies on every day.',
+  },
+  {
+    q: isEs
+      ? '¿Quién es dueño de los flujos y de los datos de clientes?'
+      : 'Who owns the workflows and customer data?',
+    a: isEs
+      ? 'Vos, por completo. Todo se implementa dentro de tus propias cuentas, con propiedad total sobre los flujos, la configuración y los datos de tus clientes — sin ataduras ni alquileres forzosos.'
+      : 'You do, completely. Everything is built inside your own accounts with full ownership of the workflows, configuration, and client data — with no ongoing lock-in.',
+  },
+  {
+    q: isEs
+      ? '¿Qué tan rápido podemos verlo funcionando con nuestro negocio?'
+      : 'How soon can we see it working on our business?',
+    a: isEs
+      ? 'En 5 días recibís un prototipo funcional con la información real de tu negocio. Las implementaciones Starter salen en 7 días, y los sistemas completos de reservas entre 10 y 14 días.'
+      : 'You receive a working prototype using your own business details within 5 days. Starter builds launch in 7 days, and full booking systems ship within 10–14 days.',
+  },
+];
+---
+
+<section id="pricing" class="section pricing-section">
+  <div class="pricing-header">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h2 class="heading-display pricing-heading">
+      {copy.headingLead} <em class="heading-serif">{copy.headingAccent}</em>
+    </h2>
+    <p class="pricing-sub">{copy.sub}</p>
+  </div>
+
+  <div class="pricing-grid">
+    {
+      tiers.map((tier) => (
+        <article class:list={['pricing-col', { 'is-featured': tier.featured }]}>
+          <div class="pricing-col-top">
+            <span class="pricing-tag">{tier.tag}</span>
+            {tier.featured && <span class="pricing-rec">{copy.recommended}</span>}
+          </div>
+
+          <h3 class="pricing-name">{tier.name}</h3>
+
+          <p class="pricing-price">{tier.price}</p>
+          <p class="pricing-meta">{tier.meta}</p>
+
+          <ul class="pricing-list">
+            {tier.bullets.map((bullet) => (
+              <li class="pricing-list-item">
+                <span class="pricing-dash" aria-hidden="true">
+                  —
+                </span>
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="#contact-cta"
+            class:list={[tier.featured ? 'btn-solid' : 'btn-line', 'pricing-cta']}
+          >
+            {tier.cta}
+          </a>
+        </article>
+      ))
+    }
+  </div>
+
+  <p class="pricing-note">{copy.editorialNote}</p>
+
+  <div id="faq" class="faq-split">
+    <div class="faq-left">
+      <p class="eyebrow">{copy.faqEyebrow}</p>
+      <h3 class="heading-display faq-heading">
+        {copy.faqHeadingLead} <em class="heading-serif">{copy.faqHeadingAccent}</em>
+      </h3>
+      <p class="faq-lead">
+        {copy.faqLead}{' '}
+        <a href={`mailto:${CONTACT_EMAIL}`} class="text-link">
+          {CONTACT_EMAIL}
+        </a>
+      </p>
+    </div>
+
+    <div class="faq-right">
+      <div class="faq-list">
+        {
+          faqs.map((item, index) => (
+            <details class="faq-item" open={index === 0}>
+              <summary class="faq-question">
+                <span>{item.q}</span>
+                <span class="faq-toggle" aria-hidden="true">
+                  <span class="faq-plus">+</span>
+                  <span class="faq-minus">−</span>
+                </span>
+              </summary>
+              <div class="faq-answer">
+                <p>{item.a}</p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing-section {
+    scroll-margin-top: 84px;
+  }
+
+  .pricing-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .pricing-heading {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-weight: 400;
+    color: var(--text, #f4f3ef);
+  }
+
+  .pricing-heading .heading-serif {
+    font-family: var(--font-serif, 'Instrument Serif', serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent, #c9b99b);
+  }
+
+  .pricing-sub {
+    margin: 0.9rem 0 0;
+    max-width: 58ch;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.98rem;
+    line-height: 1.65;
+    color: var(--text-2, #94938f);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .pricing-col {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 1.5rem;
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--radius, 2px);
+  }
+
+  .pricing-col.is-featured {
+    background: var(--surface, #111111);
+    border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.22));
+  }
+
+  .pricing-col-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .pricing-tag {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--text-2, #94938f);
+  }
+
+  .pricing-rec {
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--accent, #c9b99b);
+  }
+
+  .pricing-name {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--text, #f4f3ef);
+  }
+
+  .pricing-price {
+    margin: 1rem 0 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: clamp(1.85rem, 2.8vw, 2.3rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--text, #f4f3ef);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pricing-meta {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-3, #5e5d5a);
+  }
+
+  .pricing-list {
+    list-style: none;
+    list-style-type: none;
+    margin: 1.35rem 0 1.75rem;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    flex: 1;
+  }
+
+  .pricing-list-item {
+    list-style: none;
+    list-style-type: none;
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr);
+    gap: 0.55rem;
+    align-items: baseline;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--text-2, #94938f);
+  }
+
+  .pricing-dash {
+    color: var(--accent, #c9b99b);
+    font-size: 0.82rem;
+  }
+
+  .pricing-cta {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .pricing-note {
+    margin: 2rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-2, #94938f);
+  }
+
+  /* Minimal 2-Column FAQ */
+  .faq-split {
+    margin-top: clamp(3.5rem, 6vw, 5rem);
+    padding-top: clamp(3rem, 5vw, 4rem);
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+    scroll-margin-top: 84px;
+  }
+
+  .faq-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .faq-heading {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-weight: 400;
+    color: var(--text, #f4f3ef);
+  }
+
+  .faq-heading .heading-serif {
+    font-family: var(--font-serif, 'Instrument Serif', serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent, #c9b99b);
+  }
+
+  .faq-lead {
+    margin: 1rem 0 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--text-2, #94938f);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  }
+
+  .faq-question {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text, #f4f3ef);
+    cursor: pointer;
+    user-select: none;
+    transition: color 150ms ease;
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question:hover {
+    color: var(--accent, #c9b99b);
+  }
+
+  .faq-toggle {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 1.1rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--text-2, #94938f);
+    flex-shrink: 0;
+  }
+
+  .faq-minus {
+    display: none;
+  }
+
+  .faq-item[open] .faq-plus {
+    display: none;
+  }
+
+  .faq-item[open] .faq-minus {
+    display: inline;
+    color: var(--accent, #c9b99b);
+  }
+
+  .faq-answer {
+    padding: 0 0 1.35rem;
+    max-width: 62ch;
+  }
+
+  .faq-answer p {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--text-2, #94938f);
+  }
+
+  @media (max-width: 920px) {
+    .pricing-grid,
+    .faq-split {
+      grid-template-columns: 1fr;
+    }
+
+    .faq-split {
+      gap: 2rem;
+    }
+  }
+</style>

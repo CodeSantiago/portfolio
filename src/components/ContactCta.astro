@@ -1,0 +1,484 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+const CONTACT_EMAIL = 'santiago@santiagolopez.dev';
+
+const copy = isEs
+  ? {
+      eyebrow: 'Contacto',
+      headingLead: 'Contame cómo llegan tus consultas',
+      headingAccent: 'hoy.',
+      replyNote: 'Respondo en menos de 24 horas.',
+      copyEmail: 'Copiar',
+      copiedEmail: 'Copiado',
+      nicheLabel: 'Rubro / Industria',
+      businessLabel: 'Nombre del negocio o sitio web',
+      businessPlaceholder: 'Ej. Catering Norte / https://...',
+      noteLabel: 'Nota breve',
+      notePlaceholder:
+        'Ej. Perdemos consultas fuera de hora o tardamos en responder presupuestos...',
+      submitBtn: 'Enviar consulta →',
+      confirmTitle: 'Resumen de consulta listo',
+      confirmDesc:
+        'Si tu aplicación de correo no se abrió automáticamente, podés copiar el resumen o abrir el enlace directo.',
+      copySummary: 'Copiar resumen',
+      copiedSummary: 'Resumen copiado',
+      openMail: 'Abrir app de correo ↗',
+    }
+  : {
+      eyebrow: 'Contact',
+      headingLead: 'Tell me how inquiries reach you',
+      headingAccent: 'today.',
+      replyNote: 'Replies within 24 hours.',
+      copyEmail: 'Copy',
+      copiedEmail: 'Copied',
+      nicheLabel: 'Industry',
+      businessLabel: 'Business name or website',
+      businessPlaceholder: 'e.g. Summit HVAC / https://...',
+      noteLabel: 'Brief note',
+      notePlaceholder:
+        'e.g. Missing after-hours inquiries or spending too long on manual quotes...',
+      submitBtn: 'Send inquiry →',
+      confirmTitle: 'Inquiry summary ready',
+      confirmDesc:
+        'If your email client did not open automatically, copy the summary below or use the direct mail link.',
+      copySummary: 'Copy summary',
+      copiedSummary: 'Summary copied',
+      openMail: 'Open email app ↗',
+    };
+
+const niches = [
+  { value: 'Catering & Events', label: isEs ? 'Catering y Eventos' : 'Catering & Events' },
+  {
+    value: 'Home Services & HVAC',
+    label: isEs ? 'Servicios del Hogar y Climatización' : 'Home Services & HVAC',
+  },
+  {
+    value: 'Dental & Medical Clinics',
+    label: isEs ? 'Clínicas Médicas y Odontológicas' : 'Dental & Medical Clinics',
+  },
+  {
+    value: 'Aesthetics & Wellness',
+    label: isEs ? 'Estética y Bienestar' : 'Aesthetics & Wellness',
+  },
+  { value: 'Real Estate', label: isEs ? 'Bienes Raíces' : 'Real Estate' },
+  {
+    value: 'Physical Therapy & Rehab',
+    label: isEs ? 'Kinesiología y Rehabilitación' : 'Physical Therapy & Rehab',
+  },
+  { value: 'Veterinary Clinics', label: isEs ? 'Clínicas Veterinarias' : 'Veterinary Clinics' },
+  {
+    value: 'Agencies (White-Label)',
+    label: isEs ? 'Agencias (Marca Blanca)' : 'Agencies (White-Label)',
+  },
+  { value: 'Other', label: isEs ? 'Otro' : 'Other' },
+];
+---
+
+<section id="contact-cta" class="section contact-cta-section" aria-labelledby="contact-cta-heading">
+  <div class="cta-grid" data-cta-root data-lang={lang} data-email={CONTACT_EMAIL}>
+    <div class="cta-left">
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h2 id="contact-cta-heading" class="heading-display cta-heading">
+        {copy.headingLead} <em class="heading-serif">{copy.headingAccent}</em>
+      </h2>
+      <p class="cta-note">{copy.replyNote}</p>
+
+      <div class="cta-direct">
+        <div class="cta-email-row">
+          <a href={`mailto:${CONTACT_EMAIL}`} class="text-link cta-email-link">
+            {CONTACT_EMAIL}
+          </a>
+          <button
+            type="button"
+            class="cta-copy-text-btn"
+            data-cta-copy-email={CONTACT_EMAIL}
+            data-copied-label={copy.copiedEmail}
+          >
+            {copy.copyEmail}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-right">
+      <form class="cta-form" data-cta-form>
+        <div class="cta-field">
+          <label for={`cta-niche-${lang}`} class="cta-label">
+            {copy.nicheLabel}
+          </label>
+          <select id={`cta-niche-${lang}`} name="niche" class="cta-control" data-cta-niche>
+            {niches.map((item) => <option value={item.value}>{item.label}</option>)}
+          </select>
+        </div>
+
+        <div class="cta-field">
+          <label for={`cta-business-${lang}`} class="cta-label">
+            {copy.businessLabel}
+          </label>
+          <input
+            id={`cta-business-${lang}`}
+            name="business"
+            type="text"
+            class="cta-control"
+            placeholder={copy.businessPlaceholder}
+            required
+            maxlength="120"
+            data-cta-business
+          />
+        </div>
+
+        <div class="cta-field">
+          <label for={`cta-note-${lang}`} class="cta-label">
+            {copy.noteLabel}
+          </label>
+          <textarea
+            id={`cta-note-${lang}`}
+            name="note"
+            rows="3"
+            class="cta-control cta-textarea"
+            placeholder={copy.notePlaceholder}
+            maxlength="500"
+            data-cta-note
+          />
+        </div>
+
+        <button type="submit" class="btn-solid cta-submit">
+          {copy.submitBtn}
+        </button>
+      </form>
+
+      <div class="cta-confirmation" data-cta-confirm hidden>
+        <p class="cta-confirm-title">{copy.confirmTitle}</p>
+        <p class="cta-confirm-desc">{copy.confirmDesc}</p>
+        <div class="cta-confirm-actions">
+          <button
+            type="button"
+            class="btn-line cta-copy-summary"
+            data-cta-copy-summary
+            data-copied-label={copy.copiedSummary}
+          >
+            {copy.copySummary}
+          </button>
+          <a href={`mailto:${CONTACT_EMAIL}`} class="text-link" data-cta-mailto>
+            {copy.openMail}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyToClipboard = async (text: string): Promise<boolean> => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      area.remove();
+      return ok;
+    }
+  };
+
+  function setupContactCta() {
+    document.querySelectorAll<HTMLElement>('[data-cta-root]').forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const lang = root.dataset.lang === 'es' ? 'es' : 'en';
+      const email = root.dataset.email || 'santiago@santiagolopez.dev';
+
+      const copyEmailBtn = root.querySelector<HTMLButtonElement>('[data-cta-copy-email]');
+      if (copyEmailBtn) {
+        const originalText = copyEmailBtn.textContent?.trim() || 'Copy';
+        copyEmailBtn.addEventListener('click', async () => {
+          const targetEmail = copyEmailBtn.dataset.ctaCopyEmail || email;
+          const copied = await copyToClipboard(targetEmail);
+          if (!copied) return;
+
+          copyEmailBtn.textContent = copyEmailBtn.dataset.copiedLabel || 'Copied';
+          window.setTimeout(() => {
+            copyEmailBtn.textContent = originalText;
+          }, 1800);
+        });
+      }
+
+      const form = root.querySelector<HTMLFormElement>('[data-cta-form]');
+      const nicheEl = root.querySelector<HTMLSelectElement>('[data-cta-niche]');
+      const businessEl = root.querySelector<HTMLInputElement>('[data-cta-business]');
+      const noteEl = root.querySelector<HTMLTextAreaElement>('[data-cta-note]');
+      const confirmEl = root.querySelector<HTMLElement>('[data-cta-confirm]');
+      const copySummaryBtn = root.querySelector<HTMLButtonElement>('[data-cta-copy-summary]');
+      const mailtoAnchor = root.querySelector<HTMLAnchorElement>('[data-cta-mailto]');
+
+      let latestSummaryText = '';
+
+      if (copySummaryBtn) {
+        const originalLabel = copySummaryBtn.textContent?.trim() || 'Copy summary';
+        copySummaryBtn.addEventListener('click', async () => {
+          if (!latestSummaryText) return;
+          const copied = await copyToClipboard(latestSummaryText);
+          if (!copied) return;
+
+          copySummaryBtn.textContent = copySummaryBtn.dataset.copiedLabel || 'Summary copied';
+          window.setTimeout(() => {
+            copySummaryBtn.textContent = originalLabel;
+          }, 1800);
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+
+          const niche = nicheEl?.value.trim() || 'Other';
+          const business =
+            businessEl?.value.trim() || (lang === 'es' ? 'Mi negocio' : 'My business');
+          const note =
+            noteEl?.value.trim() ||
+            (lang === 'es' ? 'Sin notas adicionales' : 'No additional notes');
+
+          const subject =
+            lang === 'es'
+              ? `Consulta de automatización (${niche}) — ${business}`
+              : `Automation inquiry (${niche}) — ${business}`;
+
+          const body =
+            lang === 'es'
+              ? `Hola Santiago,\n\nTe comparto los datos de nuestro negocio:\n\n- Rubro: ${niche}\n- Negocio / Web: ${business}\n- Nota: ${note}\n\nGracias.`
+              : `Hi Santiago,\n\nHere is a quick overview of how we handle inquiries:\n\n- Industry: ${niche}\n- Business / Website: ${business}\n- Note: ${note}\n\nThanks.`;
+
+          latestSummaryText = `To: ${email}\nSubject: ${subject}\n\n${body}`;
+
+          const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+          if (mailtoAnchor) {
+            mailtoAnchor.href = mailtoHref;
+          }
+
+          if (confirmEl) {
+            confirmEl.hidden = false;
+          }
+
+          const launcher = document.createElement('a');
+          launcher.href = mailtoHref;
+          launcher.style.display = 'none';
+          document.body.appendChild(launcher);
+          launcher.click();
+          launcher.remove();
+        });
+      }
+    });
+  }
+
+  setupContactCta();
+  document.addEventListener('astro:page-load', setupContactCta);
+</script>
+
+<style>
+  .contact-cta-section {
+    scroll-margin-top: 84px;
+  }
+
+  .cta-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .cta-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cta-heading {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-weight: 400;
+    color: var(--text, #f4f3ef);
+  }
+
+  .cta-heading .heading-serif {
+    font-family: var(--font-serif, 'Instrument Serif', serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent, #c9b99b);
+  }
+
+  .cta-note {
+    margin: 1rem 0 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--text-2, #94938f);
+  }
+
+  .cta-direct {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .cta-email-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  .cta-email-link {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.9rem;
+    word-break: break-all;
+  }
+
+  .cta-copy-text-btn {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-3, #5e5d5a);
+    cursor: pointer;
+    transition: color 150ms ease;
+  }
+
+  .cta-copy-text-btn:hover {
+    color: var(--accent, #c9b99b);
+  }
+
+  .cta-right {
+    background: var(--surface, #111111);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--radius, 2px);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .cta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .cta-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .cta-label {
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-2, #94938f);
+  }
+
+  .cta-control {
+    width: 100%;
+    padding: 0.72rem 0.85rem;
+    border-radius: var(--radius, 2px);
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    background: var(--bg, #0a0a0a);
+    color: var(--text, #f4f3ef);
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.9rem;
+    transition: border-color 150ms ease;
+  }
+
+  .cta-control::placeholder {
+    color: var(--text-3, #5e5d5a);
+  }
+
+  .cta-control:focus {
+    outline: none;
+    border-color: var(--accent, #c9b99b);
+  }
+
+  .cta-textarea {
+    resize: vertical;
+    min-height: 88px;
+  }
+
+  .cta-submit {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.25rem;
+  }
+
+  .cta-confirmation {
+    padding: 1.15rem;
+    border-radius: var(--radius, 2px);
+    background: var(--accent-soft, rgba(201, 185, 155, 0.1));
+    border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.22));
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .cta-confirm-title {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--accent, #c9b99b);
+  }
+
+  .cta-confirm-desc {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text-2, #94938f);
+  }
+
+  .cta-confirm-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.2rem;
+  }
+
+  .cta-copy-summary {
+    padding: 0.5rem 0.95rem;
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 859px) {
+    .cta-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .cta-right {
+      padding: 1.5rem;
+    }
+  }
+</style>

@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   // TODO: replace with the real production domain (used by sitemap, RSS and canonical URLs).
-  site: 'https://codesantiago.vercel.app',
+  site: 'https://santiagolopez.dev',
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'es'],

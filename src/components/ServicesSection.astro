@@ -1,0 +1,388 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+
+const copy = isEs
+  ? {
+      eyebrow: 'Qué Construimos',
+      intro: 'Diseñados según cómo llegan, se filtran y se convierten tus consultas diarias.',
+      cta: 'Consultar por este sistema →',
+    }
+  : {
+      eyebrow: 'What We Build',
+      intro: 'Designed around how inquiries arrive, qualify, and convert into booked appointments.',
+      cta: 'Discuss this system →',
+    };
+
+const services = isEs
+  ? [
+      {
+        index: '01',
+        title: 'Asistentes Web y WhatsApp',
+        summary:
+          'Responde consultas de tarifas, horarios y disponibilidad todo el día siguiendo tus reglas comerciales exactas. Califica cada oportunidad y agenda turnos confirmados directo en tu calendario.',
+        points: [
+          'Respuestas exactas según tus precios, horarios y cobertura',
+          'Captura ordenada de fecha, alcance, zona y urgencia',
+          'Reserva y reprogramación directa sin superponer turnos',
+        ],
+      },
+      {
+        index: '02',
+        title: 'Agentes de Voz y Audio',
+        summary:
+          'Atiende llamadas entrantes y comprende notas de voz largas de WhatsApp sin esperas. Cubre noches, fines de semana y horarios pico con un tono claro y natural.',
+        points: [
+          'Atención telefónica natural y confirmaciones automáticas',
+          'Comprensión inmediata de audios enviados por WhatsApp',
+          'Clasificación de urgencias y resumen ordenado cada mañana',
+        ],
+      },
+      {
+        index: '03',
+        title: 'Automatización de CRM y Agenda',
+        summary:
+          'Conecta tus formularios, WhatsApp, correo y planillas para que ninguna consulta se pierda. Automatiza seguimientos de presupuestos y recordatorios previos al turno sin carga manual.',
+        points: [
+          'Sincronización directa con Google Calendar, Sheets y tu CRM',
+          'Seguimientos automáticos para presupuestos pendientes',
+          'Recordatorios programados para reducir ausencias a turnos',
+        ],
+      },
+    ]
+  : [
+      {
+        index: '01',
+        title: 'Web & WhatsApp Assistants',
+        summary:
+          'Responds to pricing, availability, and service inquiries around the clock using your exact business rules. Qualifies each lead and books confirmed appointments directly onto your calendar.',
+        points: [
+          'Replies grounded in your approved rates, hours, and coverage',
+          'Structured capture of date, scope, location, and urgency',
+          'Direct calendar booking and rescheduling without double bookings',
+        ],
+      },
+      {
+        index: '02',
+        title: 'Voice & Audio Agents',
+        summary:
+          'Answers inbound phone calls and processes long WhatsApp voice notes with zero hold time. Covers evenings, weekends, and busy hours with a natural, calm tone.',
+        points: [
+          'Natural inbound call handling and appointment confirmations',
+          'Instant comprehension of customer WhatsApp voice messages',
+          'Urgency triage and clean morning summaries for your team',
+        ],
+      },
+      {
+        index: '03',
+        title: 'CRM & Calendar Automation',
+        summary:
+          'Connects your web forms, WhatsApp, inbox, and spreadsheets so no inquiry is forgotten. Automates quote follow-ups and pre-appointment reminders without manual data entry.',
+        points: [
+          'Two-way sync across Google Calendar, Sheets, and your CRM',
+          'Automated follow-up sequences for open quotes and proposals',
+          'Scheduled reminders that reduce costly appointment no-shows',
+        ],
+      },
+    ];
+---
+
+<section id="services" class="section services-section" aria-labelledby="services-heading">
+  <header class="services-header">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h2 id="services-heading" class="heading-display services-heading">
+      {
+        isEs ? (
+          <>
+            Tres sistemas <em class="heading-serif">principales</em>
+          </>
+        ) : (
+          <>
+            Three core <em class="heading-serif">systems</em>
+          </>
+        )
+      }
+    </h2>
+    <p class="services-intro">{copy.intro}</p>
+  </header>
+
+  <div class="services-list" data-services-list>
+    {
+      services.map((service, idx) => (
+        <article
+          class:list={['service-row', idx === 0 && 'is-active']}
+          data-service-row
+          data-service-index={idx}
+        >
+          <div class="service-row-left">
+            <button
+              type="button"
+              class="service-trigger"
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+              aria-controls={`service-panel-${lang}-${idx}`}
+              data-service-trigger
+            >
+              <span class="service-index">{service.index}</span>
+              <span class="service-name">{service.title}</span>
+            </button>
+          </div>
+
+          <div
+            id={`service-panel-${lang}-${idx}`}
+            class="service-panel-wrap"
+            aria-hidden={idx === 0 ? 'false' : 'true'}
+            data-service-panel
+          >
+            <div class="service-panel-inner">
+              <div class="service-panel-content">
+                <p class="service-summary">{service.summary}</p>
+                <ul class="service-points">
+                  {service.points.map((item) => (
+                    <li class="service-point">
+                      <span class="service-dash" aria-hidden="true">
+                        —
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <a href="#contact-cta" class="text-link service-link">
+                  {copy.cta}
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  function setupServicesRows() {
+    const list = document.querySelector<HTMLElement>('[data-services-list]');
+    if (!list || list.dataset.bound === 'true') return;
+    list.dataset.bound = 'true';
+
+    const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-service-row]'));
+    if (!rows.length) return;
+
+    const activateRow = (targetRow: HTMLElement) => {
+      rows.forEach((row) => {
+        const isActive = row === targetRow;
+        row.classList.toggle('is-active', isActive);
+
+        const trigger = row.querySelector<HTMLButtonElement>('[data-service-trigger]');
+        const panel = row.querySelector<HTMLElement>('[data-service-panel]');
+
+        if (trigger) {
+          trigger.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+        }
+        if (panel) {
+          panel.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        }
+      });
+    };
+
+    rows.forEach((row) => {
+      row.addEventListener('mouseenter', () => activateRow(row));
+
+      row.addEventListener('click', (event) => {
+        const target = event.target as HTMLElement | null;
+        if (target?.closest('a')) return;
+        activateRow(row);
+      });
+
+      const trigger = row.querySelector<HTMLButtonElement>('[data-service-trigger]');
+      if (trigger) {
+        trigger.addEventListener('focus', () => activateRow(row));
+      }
+    });
+  }
+
+  setupServicesRows();
+  document.addEventListener('astro:page-load', setupServicesRows);
+</script>
+
+<style>
+  .services-header {
+    margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+  }
+
+  .services-heading {
+    margin: 0;
+  }
+
+  .services-heading :global(.heading-serif) {
+    font-family: var(--font-serif, 'Instrument Serif', serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent, #c9b99b);
+  }
+
+  .services-intro {
+    margin: 1rem 0 0;
+    max-width: 54ch;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-2, #94938f);
+  }
+
+  .services-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 1.5rem 3rem;
+    align-items: start;
+    padding: clamp(1.65rem, 3.2vw, 2.5rem) 0;
+    border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    cursor: pointer;
+    transition: border-color 220ms ease;
+  }
+
+  .service-row:first-child {
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+  }
+
+  .service-row-left {
+    min-width: 0;
+  }
+
+  .service-trigger {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: baseline;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .service-trigger:focus-visible {
+    outline: 1px solid var(--accent, #c9b99b);
+    outline-offset: 6px;
+    border-radius: var(--radius, 2px);
+  }
+
+  .service-index {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--text-3, #5e5d5a);
+    transition: color 220ms ease;
+  }
+
+  .service-row.is-active .service-index {
+    color: var(--accent, #c9b99b);
+  }
+
+  .service-name {
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: clamp(1.65rem, 3.3vw, 2.55rem);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--text-3, #5e5d5a);
+    transition: color 220ms ease;
+  }
+
+  .service-row.is-active .service-name {
+    color: var(--text, #f4f3ef);
+  }
+
+  .service-panel-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 240ms ease, opacity 220ms ease;
+  }
+
+  .service-row.is-active .service-panel-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .service-panel-inner {
+    overflow: hidden;
+  }
+
+  .service-panel-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding-top: 0.2rem;
+  }
+
+  .service-summary {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--text-2, #94938f);
+  }
+
+  .service-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .service-point {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr);
+    gap: 0.55rem;
+    align-items: baseline;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text, #f4f3ef);
+  }
+
+  .service-dash {
+    color: var(--accent, #c9b99b);
+    font-weight: 400;
+    user-select: none;
+  }
+
+  .service-link {
+    width: fit-content;
+    margin-top: 0.2rem;
+  }
+
+  @media (max-width: 900px) {
+    .service-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .service-row.is-active {
+      gap: 1.15rem;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .service-trigger {
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: 0.65rem;
+    }
+  }
+</style>

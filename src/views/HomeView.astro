@@ -1,7 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroFlow from '../components/HeroFlow.astro';
-import HeroIntro from '../components/HeroIntro.astro';
+import HomeHero from '../components/HomeHero.astro';
+import ServicesSection from '../components/ServicesSection.astro';
+import SelectedWorkSection from '../components/SelectedWorkSection.astro';
+import RealResultsSection from '../components/RealResultsSection.astro';
+import BeforeAfterRoi from '../components/BeforeAfterRoi.astro';
+import PricingSection from '../components/PricingSection.astro';
+import ContactCta from '../components/ContactCta.astro';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
@@ -12,8 +17,11 @@ const { lang } = Astro.props;
 ---
 
 <BaseLayout lang={lang}>
-  <div class="home-layout">
-    <HeroFlow />
-    <HeroIntro lang={lang} />
-  </div>
+  <HomeHero lang={lang} />
+  <ServicesSection lang={lang} />
+  <SelectedWorkSection lang={lang} />
+  <RealResultsSection lang={lang} />
+  <BeforeAfterRoi lang={lang} />
+  <PricingSection lang={lang} />
+  <ContactCta lang={lang} />
 </BaseLayout>

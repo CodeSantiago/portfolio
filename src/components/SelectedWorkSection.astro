@@ -1,0 +1,341 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+
+const copy = isEs
+  ? {
+      eyebrow: 'Trabajos Seleccionados',
+      intro:
+        'Implementaciones reales y sistemas recientes diseñados para negocios de servicio. Nombres preservados bajo acuerdo de confidencialidad.',
+      cta: 'Solicitar sistema similar →',
+      scopeLabel: 'Alcance',
+      outcomeLabel: 'Resultado',
+      ndaBadge: 'Caso anonimizado · NDA',
+      cases: [
+        {
+          index: '01',
+          sector: 'Clínica y Turnos · WhatsApp + Agenda',
+          title: 'Asistente de admisión y reservas para consultorio de alto flujo',
+          summary:
+            'Centralizó consultas de precios, coberturas y horarios en un flujo conversacional único, conectando cada confirmación directo al calendario médico sin intervención manual en horario extendido.',
+          scope: 'WhatsApp Business · Google Calendar · Reglas de derivación',
+          metric: '~500 usuarios/mes',
+          outcome: 'Atiende ~500 pacientes por mes con recordatorios automáticos previos al turno.',
+        },
+        {
+          index: '02',
+          sector: 'Catering y Eventos · Cotizador + CRM',
+          title: 'Calificación instantánea de eventos corporativos y presupuestos',
+          summary:
+            'Recibe pedidos fuera de hora, filtra por cantidad de invitados, fecha y formato del menú, y genera una ficha ordenada en el CRM para que el equipo comercial cierre más rápido.',
+          scope: 'WhatsApp + Web · Clasificación de leads · Sincronización CRM',
+          metric: '< 2 min respuesta',
+          outcome: 'Eliminó la pérdida de consultas de fin de semana y duplicó la velocidad de cotización.',
+        },
+        {
+          index: '03',
+          sector: 'Climatización y Hogar · Voz + Despacho',
+          title: 'Recepcionista telefónico para emergencias técnicas y mantenimiento',
+          summary:
+            'Atiende llamadas entrantes cuando los técnicos están en obra, distingue urgencias reales de mantenimientos programados y asigna la visita según zona de cobertura.',
+          scope: 'Voz Entrante · Triaje de urgencias · Agenda por cuadrilla',
+          metric: '0 llamadas perdidas',
+          outcome: 'Cobertura total en horario pico y resumen matinal ordenado para despacho.',
+        },
+        {
+          index: '04',
+          sector: 'Bienes Raíces · Multi-portal + Visitas',
+          title: 'Pre-calificación de compradores y coordinación automática de visitas',
+          summary:
+            'Responde consultas de portales inmobiliarios al instante, valida presupuesto, zona y plazo de mudanza, y ofrece únicamente horarios disponibles del asesor asignado.',
+          scope: 'WhatsApp + Portales · Filtro financiero · Agenda de asesores',
+          metric: '24/7 admisión',
+          outcome: 'Los asesores reciben únicamente visitas pre-calificadas y confirmadas en agenda.',
+        },
+      ],
+    }
+  : {
+      eyebrow: 'Selected Work',
+      intro:
+        'Recent client deployments built for high-inquiry service teams. Client names kept private under NDA.',
+      cta: 'Request similar build →',
+      scopeLabel: 'Stack & Scope',
+      outcomeLabel: 'Outcome',
+      ndaBadge: 'Anonymized · NDA',
+      cases: [
+        {
+          index: '01',
+          sector: 'Medical & Bookings · WhatsApp + Calendar',
+          title: 'Automated intake and scheduling assistant for a multi-practitioner clinic',
+          summary:
+            'Consolidated pricing, coverage, and scheduling questions into a single conversational flow wired straight into the clinic calendar, eliminating manual back-and-forth across evenings and weekends.',
+          scope: 'WhatsApp Business · Google Calendar · Routing rules',
+          metric: '~500 users / mo',
+          outcome: 'Handles ~500 patients monthly with automated confirmations and pre-visit reminders.',
+        },
+        {
+          index: '02',
+          sector: 'Catering & Events · Quote Triage + CRM',
+          title: 'Instant event qualification for a regional catering and hospitality group',
+          summary:
+            'Captures after-hours event inquiries, collects guest count, date, dietary notes, and venue city, and logs a structured quote brief in the CRM before morning handoff.',
+          scope: 'WhatsApp & Web · Structured qualification · CRM sync',
+          metric: '< 2 min reply',
+          outcome: 'Eliminated weekend lead drop-off and cut manual quote prep time in half.',
+        },
+        {
+          index: '03',
+          sector: 'HVAC & Home Services · Voice + Dispatch',
+          title: 'Inbound phone reception and urgency triage for multi-crew field operations',
+          summary:
+            'Answers calls while technicians are on job sites, separates emergency repairs from routine maintenance, validates service zip codes, and books open dispatch windows.',
+          scope: 'Inbound Voice · Emergency triage · Crew calendar dispatch',
+          metric: '0 missed calls',
+          outcome: 'Full coverage during peak hours with clean morning job summaries for dispatchers.',
+        },
+        {
+          index: '04',
+          sector: 'Real Estate · Portal Intake + Showings',
+          title: 'Buyer qualification and automated showing scheduler for a residential brokerage',
+          summary:
+            'Replies to listing inquiries immediately, qualifies budget, financing readiness, and timeline, and offers only verified showing slots synced with each agent.',
+          scope: 'WhatsApp & Portals · Lead scoring · Agent calendar sync',
+          metric: '24/7 intake',
+          outcome: 'Agents step into qualified, confirmed property showings instead of cold follow-ups.',
+        },
+      ],
+    };
+---
+
+<section id="work" class="section work-section" aria-labelledby="work-heading">
+  <header class="work-header">
+    <p class="eyebrow">{copy.eyebrow}</p>
+    <h2 id="work-heading" class="heading-display work-heading">
+      {
+        isEs ? (
+          <>
+            Sistemas en <em class="heading-serif">producción</em>
+          </>
+        ) : (
+          <>
+            Work in <em class="heading-serif">practice</em>
+          </>
+        )
+      }
+    </h2>
+    <p class="work-intro">{copy.intro}</p>
+  </header>
+
+  <div class="work-grid">
+    {
+      copy.cases.map((item) => (
+        <article class="work-card">
+          <div class="work-card-top">
+            <span class="work-index">{item.index}</span>
+            <span class="work-sector">{item.sector}</span>
+            <span class="work-metric">{item.metric}</span>
+          </div>
+
+          <h3 class="work-title">{item.title}</h3>
+          <p class="work-summary">{item.summary}</p>
+
+          <dl class="work-meta">
+            <div class="work-meta-row">
+              <dt>{copy.scopeLabel}</dt>
+              <dd>{item.scope}</dd>
+            </div>
+            <div class="work-meta-row">
+              <dt>{copy.outcomeLabel}</dt>
+              <dd>{item.outcome}</dd>
+            </div>
+          </dl>
+
+          <div class="work-card-foot">
+            <span class="work-nda">{copy.ndaBadge}</span>
+            <a href="#contact-cta" class="text-link work-cta" data-cta-prefill={item.title}>
+              {copy.cta}
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .work-section {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .work-header {
+    max-width: 58ch;
+  }
+
+  .work-heading {
+    margin: 0.75rem 0 0;
+  }
+
+  .work-heading :global(.heading-serif) {
+    color: var(--accent, #c9b99b);
+  }
+
+  .work-intro {
+    margin: 1rem 0 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 1rem;
+    line-height: 1.68;
+    color: var(--text-2, #94938f);
+    text-wrap: pretty;
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--border, rgba(255, 255, 255, 0.1));
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    border-radius: var(--radius, 2px);
+  }
+
+  .work-card {
+    background: var(--bg, #0a0a0a);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    transition: background-color 180ms ease;
+  }
+
+  .work-card:hover {
+    background: var(--surface, #111111);
+  }
+
+  .work-card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.65rem 1rem;
+  }
+
+  .work-index {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    color: var(--accent, #c9b99b);
+  }
+
+  .work-sector {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3, #5e5d5a);
+  }
+
+  .work-metric {
+    margin-left: auto;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.75rem;
+    color: var(--text, #f4f3ef);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .work-title {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-weight: 500;
+    font-size: 1.18rem;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--text, #f4f3ef);
+  }
+
+  .work-summary {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.935rem;
+    line-height: 1.65;
+    color: var(--text-2, #94938f);
+  }
+
+  .work-meta {
+    margin: 0.25rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .work-meta-row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .work-meta-row dt {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3, #5e5d5a);
+  }
+
+  .work-meta-row dd {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--text-2, #94938f);
+  }
+
+  .work-card-foot {
+    margin-top: auto;
+    padding-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+
+  .work-nda {
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3, #5e5d5a);
+  }
+
+  .work-cta {
+    font-size: 0.875rem;
+  }
+
+  @media (max-width: 860px) {
+    .work-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .work-card {
+      padding: 1.5rem 1.25rem;
+    }
+
+    .work-metric {
+      margin-left: 0;
+    }
+
+    .work-meta-row {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>

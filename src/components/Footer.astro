@@ -1,6 +1,6 @@
 ---
-import { SITE, SOCIALS } from '../consts';
-import { getLangFromUrl, useTranslations, type Lang } from '../i18n/ui';
+import { SITE } from '../consts';
+import { getLangFromUrl, localizePath, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang?: Lang;
@@ -8,28 +8,38 @@ interface Props {
 
 const lang = Astro.props.lang ?? getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+
+const footerLinks = [
+  { href: localizePath('/#services', lang), label: t.footer.services },
+  { href: localizePath('/#work', lang), label: t.footer.work },
+  { href: localizePath('/#industries', lang), label: t.footer.industries },
+  { href: localizePath('/#pricing', lang), label: t.footer.pricing },
+];
 ---
 
 <footer class="site-footer-wrap">
   <div class="site-footer">
-    <div class="footer-left">
-      <p class="footer-brand">{SITE.name}</p>
-      <p class="footer-copy">
-        &copy; {new Date().getFullYear()} · {t.footer.copy}
-      </p>
-    </div>
+    <p class="footer-copy">
+      &copy; {new Date().getFullYear()} {SITE.name}
+    </p>
 
-    <ul class="footer-links">
+    <nav aria-label="Footer navigation" class="footer-nav">
       {
-        SOCIALS.map((s) => (
-          <li>
-            <a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
-              {s.label}
-            </a>
-          </li>
+        footerLinks.map((item, idx) => (
+          <>
+            {idx > 0 && (
+              <span class="footer-sep" aria-hidden="true">
+                &middot;
+              </span>
+            )}
+            <a href={item.href}>{item.label}</a>
+          </>
         ))
       }
-      <li><a href="/rss.xml">RSS</a></li>
-    </ul>
+    </nav>
+
+    <div class="footer-connect">
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </div>
   </div>
 </footer>

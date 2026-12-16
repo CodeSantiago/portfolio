@@ -1,0 +1,191 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+
+const copy = isEs
+  ? {
+      eyebrow: 'Estudio de Automatización IA',
+      intro:
+        'Asistentes a medida para WhatsApp, web y teléfono conectados directo a tu calendario y CRM — implementados en 7 a 14 días para que ninguna consulta quede sin respuesta.',
+      primaryCta: 'Iniciar un proyecto →',
+      secondaryCta: 'Ver precios',
+      proofAria: 'Indicadores de producción',
+      proof: [
+        {
+          metric: '+2 años',
+          detail: 'En el rubro diseñando asistentes de IA y automatizaciones en producción',
+        },
+        {
+          metric: '+30 clientes',
+          detail: 'Clientes satisfechos atendiendo consultas reales en automático',
+        },
+        {
+          metric: '~500 / mes',
+          detail: 'Usuarios mensuales atendidos en producción por asistente WhatsApp',
+        },
+      ],
+    }
+  : {
+      eyebrow: 'AI Automation Studio',
+      intro:
+        'Custom WhatsApp, web, and phone assistants wired directly to your calendar and CRM — built in 7 to 14 days so inquiries never wait until Monday.',
+      primaryCta: 'Start a project →',
+      secondaryCta: 'See pricing',
+      proofAria: 'Production metrics',
+      proof: [
+        {
+          metric: '2+ years',
+          detail: 'In the field building production AI assistants and workflows',
+        },
+        {
+          metric: '30+ clients',
+          detail: 'Satisfied businesses running automated client intake daily',
+        },
+        {
+          metric: '~500 / mo',
+          detail: 'Users served monthly on a production WhatsApp booking assistant',
+        },
+      ],
+    };
+---
+
+<section class="editorial-hero" aria-labelledby="hero-heading">
+  <div class="hero-inner">
+    <p class="eyebrow">{copy.eyebrow}</p>
+
+    <h1 id="hero-heading" class="hero-title">
+      {
+        isEs ? (
+          <>
+            Asistentes de IA que responden, filtran y{' '}
+            <em class="heading-serif">agendan clientes</em> en automático.
+          </>
+        ) : (
+          <>
+            AI assistants that answer, qualify, and{' '}
+            <em class="heading-serif">book your clients</em> automatically.
+          </>
+        )
+      }
+    </h1>
+
+    <p class="hero-intro">{copy.intro}</p>
+
+    <div class="hero-actions">
+      <a href="#contact-cta" class="btn-solid">{copy.primaryCta}</a>
+      <a href="#pricing" class="text-link">{copy.secondaryCta}</a>
+    </div>
+
+    <div class="hero-proof-strip" role="region" aria-label={copy.proofAria}>
+      {
+        copy.proof.map((item) => (
+          <div class="hero-proof-item">
+            <span class="hero-proof-metric">{item.metric}</span>
+            <p class="hero-proof-detail">{item.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .editorial-hero {
+    width: 100%;
+    padding: clamp(88px, 13vh, 148px) 0 clamp(56px, 8vh, 88px);
+  }
+
+  .hero-inner {
+    max-width: 1080px;
+    text-align: left;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-weight: 400;
+    font-size: clamp(2.65rem, 5.4vw, 4.45rem);
+    line-height: 1.07;
+    letter-spacing: -0.032em;
+    max-width: 19ch;
+    color: var(--text, #f4f3ef);
+    text-wrap: balance;
+  }
+
+  .hero-title :global(.heading-serif) {
+    font-family: var(--font-serif, 'Instrument Serif', serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    color: var(--accent, #c9b99b);
+  }
+
+  .hero-intro {
+    margin: 1.75rem 0 0;
+    max-width: 52ch;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 1.05rem;
+    line-height: 1.68;
+    color: var(--text-2, #94938f);
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2rem;
+  }
+
+  .hero-proof-strip {
+    margin-top: clamp(56px, 8vh, 88px);
+    padding-top: 28px;
+    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 3rem;
+  }
+
+  .hero-proof-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .hero-proof-metric {
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--text, #f4f3ef);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-proof-detail {
+    margin: 0;
+    max-width: 30ch;
+    font-family: var(--font-sans, 'Manrope', sans-serif);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--text-2, #94938f);
+  }
+
+  @media (max-width: 760px) {
+    .hero-proof-strip {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .hero-actions {
+      gap: 1.15rem 1.5rem;
+    }
+  }
+</style>
