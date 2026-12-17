@@ -3,7 +3,7 @@ export const SITE = {
   handle: 'Santiago Lopez',
   role: 'AI Automation Studio',
   description:
-    'Custom WhatsApp, web, and phone assistants wired directly to your calendar and CRM.',
+    'Custom AI assistants across web chat, SMS, messaging, and phone wired directly to your calendar and CRM.',
   email: 'santiago@santiagolopez.dev',
   lang: 'en',
 };

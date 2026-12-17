@@ -10,7 +10,7 @@ export const DEFAULT_LANG: Lang = 'en';
 export const UI = {
   en: {
     siteDescription:
-      'Custom WhatsApp, web, and phone assistants wired directly to your calendar and CRM.',
+      'Custom AI assistants across web chat, SMS, messaging, and phone wired directly to your calendar and CRM.',
     skipToContent: 'Skip to content',
     menuOpen: 'Open navigation menu',
     menuClose: 'Close navigation menu',
@@ -27,7 +27,7 @@ export const UI = {
     contact: {
       kicker: 'Contact',
       title: 'Book a 15-minute workflow audit',
-      lead: 'Tell us where inquiries slip through today — WhatsApp, web chat, or phone — and we will map a 10-day deployment plan.',
+      lead: 'Tell us where inquiries slip through today — web chat, SMS, email, or phone — and we will map a 10-day deployment plan.',
       emailLabel: 'Email',
       copyEmail: 'Copy email',
       copied: 'Copied',
@@ -47,7 +47,7 @@ export const UI = {
   },
   es: {
     siteDescription:
-      'Asistentes personalizados para WhatsApp, web y llamadas conectados directo a tu calendario y CRM.',
+      'Asistentes de IA a medida para web, mensajería, correo y llamadas conectados directo a tu calendario y CRM.',
     skipToContent: 'Saltar al contenido',
     menuOpen: 'Abrir menú de navegación',
     menuClose: 'Cerrar menú de navegación',
@@ -64,7 +64,7 @@ export const UI = {
     contact: {
       kicker: 'Contacto',
       title: 'Agendá una auditoría de 15 minutos',
-      lead: 'Contanos dónde se pierden consultas hoy — WhatsApp, web o llamadas — y te armamos un plan de implementación en 10 días.',
+      lead: 'Contanos dónde se pierden consultas hoy — web, mensajería, correo o llamadas — y te armamos un plan de implementación en 10 días.',
       emailLabel: 'Email',
       copyEmail: 'Copiar email',
       copied: 'Copiado',
