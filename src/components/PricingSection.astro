@@ -11,15 +11,15 @@ const CONTACT_EMAIL = 'santiago@santiagolopez.dev';
 
 const copy = {
   eyebrow: isEs ? 'Precios' : 'Pricing',
-  headingLead: isEs ? 'Alcance cerrado.' : 'Fixed scope.',
-  headingAccent: isEs ? 'Sin ataduras.' : 'No lock-in.',
+  headingLead: isEs ? 'Alcance claro.' : 'Clear scope.',
+  headingAccent: isEs ? 'Soporte continuo.' : 'Ongoing care.',
   sub: isEs
-    ? 'Implementaciones transparentes de pago único en USD. Conservás la propiedad total de tus flujos y datos.'
-    : 'Transparent one-time builds in USD. You keep full ownership of your workflows and data.',
+    ? 'Implementación inicial en USD más mantenimiento mensual para monitoreo, actualizaciones y soporte continuo.'
+    : 'Transparent upfront build in USD plus monthly care covering hosting, monitoring, updates, and ongoing support.',
   recommended: isEs ? 'Recomendado' : 'Recommended',
   editorialNote: isEs
-    ? 'Prototipo funcional con los datos reales de tu negocio en 5 días · Propiedad total del código y los datos.'
-    : 'Working prototype on your own business data in 5 days · Full code and data ownership.',
+    ? 'Prototipo funcional con los datos reales de tu negocio en 5 días · Tus datos siempre son tuyos; entrega de código fuente disponible a pedido.'
+    : 'Working prototype on your own business data in 5 days · Your data always stays yours; full source-code handoff available on request.',
   faqEyebrow: isEs ? 'Preguntas' : 'FAQ',
   faqHeadingLead: isEs ? 'Preguntas' : 'Good',
   faqHeadingAccent: isEs ? 'frecuentes' : 'questions',
@@ -34,8 +34,8 @@ const tiers = [
     name: isEs ? 'Asistente de Leads y FAQ' : 'AI Lead & FAQ Assistant',
     price: '$750',
     meta: isEs
-      ? 'pago único · entrega en 7 días · soporte opcional $150/mes'
-      : 'one-time · 7-day delivery · optional $150/mo care',
+      ? 'implementación + $150/mes mantenimiento y soporte · entrega en 7 días'
+      : 'setup + $150/mo hosting & support · 7-day delivery',
     bullets: isEs
       ? [
           'Chat web o canal principal de mensajería (SMS, redes, WhatsApp)',
@@ -58,8 +58,8 @@ const tiers = [
     name: isEs ? 'Agente Completo de Turnos y CRM' : 'Full Booking & CRM Agent',
     price: '$1,500',
     meta: isEs
-      ? 'pago único · entrega en 10–14 días · soporte opcional $300/mes'
-      : 'one-time · 10–14 day delivery · optional $300/mo care',
+      ? 'implementación + $300/mes mantenimiento y soporte · entrega en 10–14 días'
+      : 'setup + $300/mo hosting & support · 10–14 day delivery',
     bullets: isEs
       ? [
           'Multicanal completo: web, mensajería, correo y notas de voz',
@@ -81,7 +81,9 @@ const tiers = [
     tag: isEs ? '03 · A medida y Voz' : '03 · Custom & Voice',
     name: isEs ? 'Sistemas IA a Medida y Voz' : 'Custom AI Systems & Voice',
     price: isEs ? 'Desde $2,800' : 'From $2,800',
-    meta: isEs ? 'alcance definido en 48h' : 'scoped in 48h',
+    meta: isEs
+      ? 'alcance y soporte mensual definidos en 48h'
+      : 'scope & monthly care defined in 48h',
     bullets: isEs
       ? [
           'Agentes telefónicos de voz para llamadas entrantes',
@@ -102,35 +104,43 @@ const tiers = [
 const faqs = [
   {
     q: isEs
-      ? '¿El asistente puede inventar precios o superponer turnos?'
-      : 'Can the assistant invent prices or double-book appointments?',
+      ? '¿Qué incluye el mantenimiento mensual?'
+      : 'What does monthly support include?',
     a: isEs
-      ? 'No. Los precios, las reglas del servicio y la disponibilidad nunca quedan librados al azar. Cada consulta se valida contra tus tarifas aprobadas y tu agenda real antes de confirmar.'
-      : 'No. Pricing, service rules, and slot availability are never left to guesswork. Every inquiry is checked against your approved rates and actual calendar availability before anything is confirmed.',
+      ? 'Incluye infraestructura, monitoreo diario, actualizaciones ante cambios en APIs o modelos de IA, ajustes sobre tus precios o reglas comerciales y soporte directo para que el sistema nunca se caiga ni quede desactualizado.'
+      : 'It covers infrastructure, daily monitoring, updates when external APIs or AI models change, ongoing tweaks to your pricing or business rules, and direct support so your system stays reliable in production.',
   },
   {
     q: isEs
-      ? '¿Tenemos que cambiar nuestro calendario o sistema actual?'
-      : 'Do we have to switch our current calendar or CRM?',
+      ? '¿Quién es dueño de los datos y del código fuente?'
+      : 'Who owns our data and source code?',
     a: isEs
-      ? 'Para nada. El asistente se integra directamente con la agenda, la casilla de correo y las herramientas de gestión que tu equipo ya utiliza todos los días.'
-      : 'Not at all. The assistant connects directly to the scheduling, inbox, and client-management tools your team already relies on every day.',
+      ? 'Los datos de tus clientes, conversaciones y registros son 100% tuyos en todo momento. Si tu empresa necesita además la entrega total del código fuente para alojarlo internamente, está disponible bajo acuerdo a pedido.'
+      : 'Your customer data, leads, and records are always 100% yours. If your company also requires full source-code ownership to self-host or bring development in-house, full code handoff is available on request.',
   },
   {
     q: isEs
-      ? '¿Quién es dueño de los flujos y de los datos de clientes?'
-      : 'Who owns the workflows and customer data?',
+      ? '¿Se integra con las herramientas que ya usamos?'
+      : 'Does it integrate with our existing tools?',
     a: isEs
-      ? 'Vos, por completo. Todo se implementa dentro de tus propias cuentas, con propiedad total sobre los flujos, la configuración y los datos de tus clientes — sin ataduras ni alquileres forzosos.'
-      : 'You do, completely. Everything is built inside your own accounts with full ownership of the workflows, configuration, and client data — with no ongoing lock-in.',
+      ? 'Sí. Conectamos los asistentes y sistemas a medida directamente con tu calendario, correo, CRM, planillas o software interno actual — sin obligarte a cambiar la forma de trabajar de tu equipo.'
+      : 'Yes. We connect assistants and custom systems directly into your existing calendar, inbox, CRM, spreadsheets, or internal software — without forcing your team to switch platforms.',
   },
   {
     q: isEs
-      ? '¿Qué tan rápido podemos verlo funcionando con nuestro negocio?'
-      : 'How soon can we see it working on our business?',
+      ? '¿Cómo evitamos que la IA invente precios o cometa errores?'
+      : 'How do you prevent the AI from guessing prices or making mistakes?',
     a: isEs
-      ? 'En 5 días recibís un prototipo funcional con la información real de tu negocio. Las implementaciones Starter salen en 7 días, y los sistemas completos de reservas entre 10 y 14 días.'
-      : 'You receive a working prototype using your own business details within 5 days. Starter builds launch in 7 days, and full booking systems ship within 10–14 days.',
+      ? 'Las tarifas, políticas y disponibilidad real nunca quedan libradas al azar. Cada respuesta valida reglas y datos aprobados por tu equipo, y deriva a una persona ante cualquier caso fuera de alcance.'
+      : 'Rates, policies, and live availability are never improvised. Every reply checks your approved business rules and real schedule, and hands off to a human whenever an edge case appears.',
+  },
+  {
+    q: isEs
+      ? '¿Cómo arrancamos y en cuánto tiempo sale a producción?'
+      : 'How do we start, and how fast does it launch?',
+    a: isEs
+      ? 'Empezamos con un relevamiento breve de tu operación actual. En 5 días ves un prototipo funcional con datos reales de tu negocio; los planes Starter salen en 7 días y los sistemas completos entre 10 y 14 días.'
+      : 'We start with a brief review of your current workflow. Within 5 days you see a working prototype built on your real business data; Starter setups ship in 7 days and full systems launch in 10–14 days.',
   },
 ];
 ---
